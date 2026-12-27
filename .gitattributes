@@ -1,0 +1,4 @@
+NewsFlash.op binary
+src/* -text
+*.md text eol=lf
+*.yml text eol=lf
