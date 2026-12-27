@@ -1,7 +1,9 @@
-NewsFlash replaces selected older Home promotions with recent world record thumbnails. Install the same NewsFlash.op in both games. Openplanet starts it automatically.
+NewsFlash replaces stale Home menu ads in TrackMania 2 and Trackmania Turbo with recent world record thumbnails. Click a card to open the run on YouTube.
 
-- TM2 prioritizes the current environment. Lagoon showed three distinct cards after Online Play, title reentry and plugin reload. Unloading on Home restored all three original rows.
-- Turbo rotates up to three distinct uploads on the Home ad sign. The helicopter sometimes carries a car instead. The sign may lack its original cables or frame.
-- The shared feed caches public upload metadata from the YouTube Data API. Dates refer to uploads. Records may since have been beaten.
-- Selecting a card targets its YouTube watch page. Lagoon click-through was accepted in testing. The exact Turbo browser launch remains unverified.
-- Thumbnail only, with no in-game playback. Station-entry promotions stay unchanged.
+- TM2 shows up to three different runs in the native news rows, with your current environment first and other recent uploads filling any gaps.
+- Turbo automatically rotates up to three recent runs on the helicopter ad sign when it appears.
+- The feed refreshes automatically every six hours. No API key or in-game playback is needed.
+
+Only recognized promotions are replaced. Station-entry ads stay unchanged. Turbo may show a car instead of the sign, and the replacement sign can lack the original wires or frame. Click-through was tested in Lagoon. The exact Turbo browser launch remains unverified.
+
+Dates show when videos were uploaded. Records may since have been beaten.
