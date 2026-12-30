@@ -1,7 +1,7 @@
-name: Publish NewsFlash 0.7.8
+name: Publish NewsFlash 0.8.0
 on:
   push:
-    tags: ['v0.7.8']
+    tags: ['v0.8.0']
 permissions:
   contents: write
 jobs:
@@ -13,10 +13,10 @@ jobs:
           persist-credentials: false
       - name: Verify tested package
         run: |
-          echo '4631f884da99fc8c0229a577ad550244d4cf54e2cc05eb85e817d088f5bfe0ea  NewsFlash.op' | sha256sum -c -
+          echo 'd31d0b138db781a20fee7535906f466f25e4f473382df34b1d9dfba8d4315a00  NewsFlash.op' | sha256sum -c -
           unzip -q NewsFlash.op -d unpacked
           diff -r src unpacked
       - name: Publish verified package
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.7.8 NewsFlash.op --repo ydooWoody/NewsFlash --verify-tag --title 'NewsFlash 0.7.8' --notes-file RELEASE.md --latest
+        run: gh release create v0.8.0 NewsFlash.op NewsFlash-screenshot.png --repo ydooWoody/NewsFlash --verify-tag --title 'NewsFlash 0.8.0' --notes-file RELEASE.md --latest

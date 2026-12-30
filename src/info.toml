@@ -1,8 +1,8 @@
 [meta]
 name = "NewsFlash"
 category = "Utilities"
-version = "0.7.8"
-description = "NewsFlash for the Turbo and official TM2 home menus. Enabled by default."
+version = "0.8.0"
+description = "NewsFlash for the Turbo and official TM2 home menus and station news. Enabled by default."
 
 [script]
 module = "NewsFlash"

@@ -1,13 +1,11 @@
 # NewsFlash
 
-See recent world record uploads directly in the Home menu. Select a thumbnail to visit its YouTube page. No in-game playback or API key required.
+See recent world record uploads in the Home menu. Each thumbnail links to its YouTube run. No in-game playback or personal API key is required.
 
 ## TM2
 
-- See up to three distinct uploads in place of recognized older promotions, prioritizing your environment.
-- Station-entry promotions stay unchanged.
+Canyon, Valley, Stadium and Lagoon show up to three distinct WRs in place of recognized old station and Home promotions. The cards favor the selected environment and use other recent uploads to fill gaps.
 
 ## Turbo
 
-- The Home ad sign automatically rotates up to three distinct uploads when present.
-- The sign may appear without its original cables or frame.
+The helicopter sign automatically rotates up to three recent uploads. Its suspension cables are missing.

@@ -463,7 +463,11 @@ void Main() {
     while (true) {
         sleep(1000);
         if (!enabled || failed) continue;
+#if MP4
+        if (!InMenu() && !StationPlay(cast<CGameManiaPlanet>(GetApp()))) continue;
+#else
         if (!InMenu()) continue;
+#endif
         if (resumeChecked && !resumePending && Time::Now < lastPoll + 60000) continue;
         lastPoll = Time::Now;
         Poll();
@@ -479,3 +483,4 @@ void ShowcaseDiagnostics(){
     if(owner=="TMLagoon@nadeo")UI::Text("Lagoon first row: "+lagoonFirst);
 #endif
 }
+

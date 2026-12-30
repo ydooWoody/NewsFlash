@@ -12,6 +12,7 @@ bool InMenu(){
 }
 bool OldPromotion(string label){
  string s=label.Trim().ToUpper();
+ if(Text::StripFormatCodes(s)=="15 YEARS OF SMURFEN.NET CANYON ENDURANCE EVENT")return true;
  return s=="TRACKMANIA IS NOW AVAILABLE ON CONSOLES AND ON CLOUD PLATFORM" ||
         s=="TM2 ISLAND CUP - NOVEMBER 19TH 2022" ||
         s=="TRACKMANIA® UNVEILS ITS CONSOLE AND CLOUD VERSIONS LAUNCHING IN 2023";
@@ -182,12 +183,17 @@ int Bank(string id){
 }
 bool Eligible(string id,int index,string label){
  if(Bank(id)<0 || index<0 || index>2)return false;
- int kind=index;
- if(id=="TMCanyon@nadeo")kind--;
- string s=label.Trim().ToUpper();
- if(kind==0)return s=="TRACKMANIA IS NOW AVAILABLE ON CONSOLES AND ON CLOUD PLATFORM";
- if(kind==1)return s=="TM2 ISLAND CUP - NOVEMBER 19TH 2022";
- return kind==2 && s=="TRACKMANIA® UNVEILS ITS CONSOLE AND CLOUD VERSIONS LAUNCHING IN 2023";
+ // Match the exact old headline even if fresh items shifted its position.
+ return OldPromotion(label);
+}
+// Count only verified old items. Preserve the native row's location and action index.
+// An owned row displays our caption, so use its snapshot until Check validates it.
+int homeMask=0;
+int HomeRank(int mask,int row){
+ if(row<0 || row>2 || (mask & (1 << row))==0)return -1;
+ int rank=0;
+ for(int j=0;j<row;j++)if((mask & (1 << j))!=0)rank++;
+ return rank;
 }
 bool failed=false;
 string owner;
@@ -214,10 +220,11 @@ void Disarm(){
  pendingRestore=false;owner="";
 }
 void SetEnabled(bool value){
+ if(!value)RestoreStations();
  generation++;enabled=value;failed=false;resumePending=value;PauseBoard();
 }
-void OnDestroyed(){StopBoard();}
-void OnDisabled(){StopBoard();}
+void OnDestroyed(){RestoreStations();StopBoard();}
+void OnDisabled(){RestoreStations();StopBoard();}
 void RenderMenu(){
  if(UI::MenuItem("NewsFlash","",enabled)){SetEnabled(!enabled);SavePreference();}
 }
@@ -238,7 +245,19 @@ void RenderBoard(){
        owner=id;
        for(int j=0;j<3;j++)slots[offset+j].Restore(FindRow(page,j));
     }
-    if(!PrepareNative(id))return;
+    int mask=0;
+    for(int k=0;k<3;k++){
+       auto row=FindRow(page,k);
+       if(row is null || row.Controls.Length!=4)continue;
+       auto text=cast<CGameManialinkLabel>(row.Controls[3]);
+       if(text is null || text.ControlId!="Label_New")continue;
+       string headline=slots[offset+k].owned?slots[offset+k].original:string(text.Value);
+       if(Eligible(id,k,headline))mask|=1 << k;
+    }
+    if(mask!=homeMask){
+       Disarm();DropNative();homeMask=mask;return;
+    }
+    if(mask==0 || !PrepareNative(id))return;
     // Preserve the same rank as the prebound native link when another row is reserved or missing.
     for(int i=0;i<3;i++){
        auto f=FindRow(page,i);
@@ -250,10 +269,12 @@ void RenderBoard(){
              slots[offset+i].Forget();continue;
           }
        }
-       int rank=id=="TMCanyon@nadeo"?i-1:i;
+       int rank=HomeRank(homeMask,i);
        if(rank<0 || !slots[offset+i].Check(f,i,Pick(Environment(id),uint(rank))))slots[offset+i].Restore(f);
        if(failed){Disarm();return;}
     }
  }catch{failed=true;pendingRestore=owner!="";}
 }
 #endif
+
+

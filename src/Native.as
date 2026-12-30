@@ -62,7 +62,7 @@ bool PrepareNative(string title){
 #if TURBO
         if(uint(i)<pool.Length)links[i]=pool[i].id;
 #else
-        int rank=title=="TMCanyon@nadeo"?i-1:i;
+        int rank=HomeRank(homeMask,i);
         if(rank>=0){
             auto u=Pick(Environment(title),uint(rank));
             if(u !is null)links[i]=u.id;
@@ -181,6 +181,9 @@ bool NativeCaption(int i,string id,string line,CGameManialinkLabel@ source,bool 
 }
 #endif
 void Render(){
+#if MP4
+    StationUpdate(!enabled);
+#endif
     try{BeginNative();RenderBoard();EndNative();}
     catch{failed=true;try{DropNative();Disarm();}catch{}}
 }

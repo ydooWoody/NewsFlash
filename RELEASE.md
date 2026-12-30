@@ -1,13 +1,10 @@
-NewsFlash replaces stale Home menu ads in TrackMania 2 and Trackmania Turbo with recent world record thumbnails. Click a card to open the run on YouTube.
+- Canyon, Valley, Stadium and Lagoon now show three WR cards in place of stale title pack ads, including old event promos.
+- Cards favor the selected environment and link to each run on YouTube. They clear when you switch to Multiplayer or About.
+- Turbo automatically rotates recent WRs on the helicopter sign, with the track, time and driver kept together.
 
-- TM2 shows up to three recent WR thumbnails in the Home news rows, prioritizing your environment. Click a card to watch on YouTube.
-- Turbo rotates up to three recent WRs on the helicopter ad sign when it appears. The feed refreshes automatically every six hours.
-- Known issue: hovering over title packs can still show the original ads.
+![Three Lagoon WR cards on the station Home tab](https://github.com/ydooWoody/NewsFlash/releases/download/v0.8.0/NewsFlash-screenshot.png)
 
-NewsFlash shows thumbnails only and needs no API key. Only recognized promotions are replaced. Station-entry ads stay unchanged. Turbo may show a car instead of the sign, and the replacement sign can lack the original wires or frame. Click-through was tested in Lagoon. The exact Turbo browser launch remains unverified.
+NewsFlash shows thumbnails only. Dates indicate uploads. The shared feed refreshes automatically without a personal API key.
 
-Dates show when videos were uploaded. Records may since have been beaten.
-
-![NewsFlash showing track 118 on the Turbo helicopter sign](https://raw.githubusercontent.com/ydooWoody/NewsFlash/main/NewsFlash-screenshot.png)
-
-*In-game capture from the 0.7.1 Turbo test build with a sample upload. The frame and cables shown here may be absent in 0.7.8.*
+**Known limits**
+Turbo’s suspension cables are missing. Cards may take a few seconds to appear or be unavailable offline. If old rows linger after a live upgrade, switch title packs and return. External browser handoff was accepted in a manual check, but the final browser URL was not independently verified.
